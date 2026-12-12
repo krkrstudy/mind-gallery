@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ea">
+<title>你最近，过得好吗？｜变态心理学课程作品展</title>
+<link rel="icon" href="voices.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ea;color:#153d36;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{border:0;background:none;padding:10px 14px}button:disabled{opacity:.35;cursor:default}
+main{width:min(90%,1080px);margin:auto}header,nav,aside,footer,.line{display:flex;align-items:center;justify-content:space-between}
+header{padding:25px 0 14px;border-bottom:1px solid;font-size:14px;letter-spacing:.08em}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;margin:0;line-height:1.22}
+h1{font-size:clamp(34px,9vw,80px);letter-spacing:.03em}
+aside{padding:clamp(32px,5vw,62px) 0 26px}
+aside img{width:35%;max-width:300px;margin-right:3%}
+p{margin:0 0 30px;color:#425f56;line-height:1.9}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+article{border-top:1px solid #84978a;padding-top:13px;position:relative}
+.line{margin-bottom:12px;font-size:14px}
+em{font:italic 25px Georgia;color:#ac4c2d;margin-right:10px}
+article img{display:block;width:100%;aspect-ratio:1.716;object-fit:cover}
+article h2{font-size:clamp(21px,2vw,26px);margin:20px 0 10px}
+article small{display:block;color:#4e675d;font-size:15px}
+article strong{display:inline-block;margin-top:20px;border-bottom:1px solid;font-size:15px}
+article a:hover strong{color:#a64224}
+footer{border-top:1px solid #a5b0a1;margin:42px auto 0;padding:22px 0 32px;font-size:13px;color:#53685f}
+nav{position:sticky;top:0;z-index:3;background:#faf6eaf7;padding:5px max(10px,calc((100% - 740px)/2));border-bottom:1px solid #153d3630;font-size:14px}
+nav a{padding:10px}nav button{color:#a64224}
+#work{margin:auto;text-align:center;max-width:760px}
+#work h2{font-size:26px;margin:26px 12px 8px}#work p{font-size:14px;margin-bottom:20px}
+#paper{overflow:auto}#paper img{display:block;width:100%;height:auto}
+#paper.large img{width:175%}
+#book{touch-action:pan-y pinch-zoom}#book img{width:min(100%,49vh);width:min(100%,49dvh);display:block;margin:auto;cursor:zoom-in}
+#book.large img{width:150%;cursor:zoom-out}#book.large{overflow:auto;touch-action:auto}
+#controls{display:flex;align-items:center;justify-content:space-between;padding:8px 10px max(10px,env(safe-area-inset-bottom));background:#faf6ea;position:sticky;bottom:0}
+#controls button{background:#153d36;color:white;border-radius:24px;min-width:86px;font-size:15px}
+select{font:inherit;color:inherit;background:transparent;border:none;padding:8px 0}#end{display:inline-block;margin:34px auto;border-bottom:1px solid}
+@media(max-width:740px){section{grid-template-columns:1fr;gap:36px}header{font-size:12px}p{font-size:15px}aside img{margin:0;width:39%}article h2{font-size:25px}article strong{margin-top:14px}footer{display:block}nav{font-size:13px}nav button{padding:10px 5px}}
+</style></head><body>
+<main id="home">
+<header><b>变态心理学课程</b><span>线上作品展　/　03 件</span></header>
+<aside><h1>你最近，<br>过得好吗？</h1><img src="voices.png" alt=""></aside>
+<p>一辆停在半空的缆车，一句“你也听见了吗？”<br>跟随三位同学的画笔，走近那些难以说出口的感受。</p>
+<section>
+<article><a href="#sky"><div class="line"><span><em>01</em> 杨艾璁</span>像素故事</div><img src="sky.webp" alt="雪山中的红色缆车"><h2>缆车停住的时候</h2><small>缆车突然停了。她想深呼吸，却怎么也喘不上气。</small><strong>读一段故事　↗</strong></a></article>
+<article><a href="#field"><div class="line"><span><em>02</em> 陈丽萍</span>科普长图</div><img src="field.webp" alt="两个人在花田里握手"><h2>理解精神分裂</h2><small>看见藏在偏见下的痛苦。身边的人遇到困扰时，我们能做些什么？</small><strong>展开长图　↗</strong></a></article>
+<article><a href="#comic"><div class="line"><span><em>03</em> 张朝越</span>黑白漫画 · 18 页</div><img src="desk.webp" alt="坐在教室里的男生"><h2>你也听见了吗？</h2><small>教室里，他听见了同桌没有听到的声音。两个人决定一起去找医生聊聊。</small><strong>翻开漫画　↗</strong></a></article>
+</section><footer><span>作品版权归各自作者所有</span><span>仅供课堂科普，不能替代专业评估与诊断。</span></footer>
+</main>
+<div id="reader" hidden></div>
+<script>
+const home=document.querySelector('#home'),reader=document.querySelector('#reader'),$=id=>document.getElementById(id)
+let page=1,offset=0,kind=''
+function turn(n){
+ if(n<1||n>18)return
+ page=n
+ $('panel').src='comic'+n+'.webp'
+ $('panel').alt='张朝越漫画，第'+n+'页'
+ $('num').value=n
+ $('prev').disabled=n===1
+ $('next').textContent=n===18?'回目录':'下一页'
+ $('book').classList.remove('large')
+ $('zoom').textContent='放大'
+ $('book').scrollLeft=0
+ if(n<18)new Image().src='comic'+(n+1)+'.webp'
+ scrollTo(0,0)
+}
+function route(){
+ kind=location.hash.slice(1)
+ const i=['sky','field','comic'].indexOf(kind)
+ if(i<0){home.hidden=false;reader.hidden=true;reader.innerHTML='';scrollTo(0,offset);return}
+ if(!home.hidden)offset=scrollY
+ home.hidden=true;reader.hidden=false
+ let comic=i===2, title=document.querySelectorAll('article h2')[i].textContent
+ let author=['杨艾璁','陈丽萍','张朝越'][i]
+ reader.innerHTML='<nav><a href="#home">← 作品目录</a><b>0'+(i+1)+'　'+author+'</b><button id="zoom">放大</button></nav><div id="work">'+
+ (comic?'<div id="book"><img id="panel" width="1024" height="1536"></div><div id="controls"><button id="prev">上一页</button><label><select aria-label="选择页码" id="num">'+Array.from({length:18},(_,k)=>'<option>'+(k+1)+'</option>').join('')+'</select> / 18</label><button id="next">下一页</button></div><p>左右滑动翻页 · 轻点画面放大</p>':
+ '<h2>'+title+'</h2><p>向下滑动阅读 · 双指缩放查看细节</p><div id="paper">'+(i===0?Array.from({length:13},(_,k)=>'<img loading="lazy" width="1080" height="1080" src="sky'+(k+1)+'.webp" alt="缆车停住的时候，第'+(k+1)+'幅">').join(''):'<img width="640" height="6470" src="field.jpg" alt="理解精神分裂，看见藏在偏见下的痛苦">')+'</div><a id="end" href="#'+(i?'comic':'field')+'">下一件作品　→</a>')+'</div>'
+ const box=$(comic?'book':'paper')
+ $('zoom').onclick=()=>{let old=box.offsetHeight,pos=scrollY-box.offsetTop+innerHeight/2
+ let big=box.classList.toggle('large');$('zoom').textContent=big?'还原':'放大'
+ box.scrollLeft=(box.scrollWidth-box.clientWidth)/2
+ if(!comic)scrollTo(0,box.offsetTop+pos*box.offsetHeight/old-innerHeight/2)}
+ if(comic){
+ $('panel').onclick=()=>$('zoom').click()
+ $('prev').onclick=()=>turn(page-1)
+ $('next').onclick=()=>{if(page===18)location.hash='home';else turn(page+1)}
+ $('num').onchange=e=>turn(Number(e.target.value))
+ let start
+ box.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ box.ontouchend=e=>{if(!start||box.classList.contains('large')||window.visualViewport?.scale>1)return
+ let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)turn(page+(dx<0?1:-1));start=null}
+ turn(page)}
+ scrollTo(0,0)
+}
+onkeydown=e=>{if(kind==='comic'&&e.target.tagName!=='SELECT'){if(e.key==='ArrowLeft')turn(page-1);if(e.key==='ArrowRight')turn(page+1)}if(e.key==='Escape')location.hash='home'}
+history.scrollRestoration='manual';onhashchange=route;route()
+</script></body></html>
