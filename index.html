@@ -38,13 +38,13 @@ select{font:inherit;color:inherit;background:transparent;border:none;padding:8px
 @media(max-width:740px){section{grid-template-columns:1fr;gap:36px}header{font-size:12px}p{font-size:15px}aside img{margin:0;width:39%}article h2{font-size:25px}article strong{margin-top:14px}footer{display:block}nav{font-size:13px}nav button{padding:10px 5px}}
 </style></head><body>
 <main id="home">
-<header><b>变态心理学课程</b><span>线上作品展　/　03 件</span></header>
+<header><b>变态心理学课程</b><span>线上作品展　/　作品 10–12</span></header>
 <aside><h1>你最近，<br>过得好吗？</h1><img src="voices.png" alt=""></aside>
 <p>一辆停在半空的缆车，一句“你也听见了吗？”<br>跟随三位同学的画笔，走近那些难以说出口的感受。</p>
 <section>
-<article><a href="#sky"><div class="line"><span><em>01</em> 杨艾璁</span>像素故事</div><img src="sky.webp" alt="雪山中的红色缆车"><h2>缆车停住的时候</h2><small>缆车突然停了。她想深呼吸，却怎么也喘不上气。</small><strong>读一段故事　↗</strong></a></article>
-<article><a href="#field"><div class="line"><span><em>02</em> 陈丽萍</span>科普长图</div><img src="field.webp" alt="两个人在花田里握手"><h2>理解精神分裂</h2><small>看见藏在偏见下的痛苦。身边的人遇到困扰时，我们能做些什么？</small><strong>展开长图　↗</strong></a></article>
-<article><a href="#comic"><div class="line"><span><em>03</em> 张朝越</span>黑白漫画 · 18 页</div><img src="desk.webp" alt="坐在教室里的男生"><h2>你也听见了吗？</h2><small>教室里，他听见了同桌没有听到的声音。两个人决定一起去找医生聊聊。</small><strong>翻开漫画　↗</strong></a></article>
+<article><a href="#sky"><div class="line"><span>作品 <em>10</em></span>像素故事</div><img src="sky.webp" alt="雪山中的红色缆车"><h2>缆车停住的时候</h2><small>缆车突然停了。她想深呼吸，却怎么也喘不上气。</small><strong>读一段故事　↗</strong></a></article>
+<article><a href="#field"><div class="line"><span>作品 <em>11</em></span>科普长图</div><img src="field.webp" alt="两个人在花田里握手"><h2>理解精神分裂</h2><small>看见藏在偏见下的痛苦。身边的人遇到困扰时，我们能做些什么？</small><strong>展开长图　↗</strong></a></article>
+<article><a href="#comic"><div class="line"><span>作品 <em>12</em></span>黑白漫画 · 18 页</div><img src="desk.webp" alt="坐在教室里的男生"><h2>你也听见了吗？</h2><small>教室里，他听见了同桌没有听到的声音。两个人决定一起去找医生聊聊。</small><strong>翻开漫画　↗</strong></a></article>
 </section><footer><span>作品版权归各自作者所有</span><span>仅供课堂科普，不能替代专业评估与诊断。</span></footer>
 </main>
 <div id="reader" hidden></div>
@@ -55,7 +55,7 @@ function turn(n){
  if(n<1||n>18)return
  page=n
  $('panel').src='comic'+n+'.webp'
- $('panel').alt='张朝越漫画，第'+n+'页'
+ $('panel').alt='作品 12 漫画，第'+n+'页'
  $('num').value=n
  $('prev').disabled=n===1
  $('next').textContent=n===18?'回目录':'下一页'
@@ -72,8 +72,8 @@ function route(){
  if(!home.hidden)offset=scrollY
  home.hidden=true;reader.hidden=false
  let comic=i===2, title=document.querySelectorAll('article h2')[i].textContent
- let author=['杨艾璁','陈丽萍','张朝越'][i]
- reader.innerHTML='<nav><a href="#home">← 作品目录</a><b>0'+(i+1)+'　'+author+'</b><button id="zoom">放大</button></nav><div id="work">'+
+ const workNumber=10+i
+ reader.innerHTML='<nav><a href="#home">← 作品目录</a><b>作品 '+workNumber+'</b><button id="zoom">放大</button></nav><div id="work">'+
  (comic?'<div id="book"><img id="panel" width="1024" height="1536"></div><div id="controls"><button id="prev">上一页</button><label><select aria-label="选择页码" id="num">'+Array.from({length:18},(_,k)=>'<option>'+(k+1)+'</option>').join('')+'</select> / 18</label><button id="next">下一页</button></div><p>左右滑动翻页 · 轻点画面放大</p>':
  '<h2>'+title+'</h2><p>向下滑动阅读 · 双指缩放查看细节</p><div id="paper">'+(i===0?Array.from({length:13},(_,k)=>'<img loading="lazy" width="1080" height="1080" src="sky'+(k+1)+'.webp" alt="缆车停住的时候，第'+(k+1)+'幅">').join(''):'<img width="640" height="6470" src="field.jpg" alt="理解精神分裂，看见藏在偏见下的痛苦">')+'</div><a id="end" href="#'+(i?'comic':'field')+'">下一件作品　→</a>')+'</div>'
  const box=$(comic?'book':'paper')
